@@ -1,0 +1,37 @@
+{
+  "accepted_worlds_sha256": "42571c199bb319074921d7416a37c81c8c65c3e3d57ce3b2ef1ff3eae54b00b8",
+  "analysis_script_sha256": "a4f714a2a0dfa2013c0cc89d8480f9d67e81630fc5eea53ae50a2866c84bee3b",
+  "bootstrap_replicates": 20000,
+  "bootstrap_seed": 20260930,
+  "candidate_audit_sha256": "952e97e5c653e404c4d10bbb0f17e6ce77e17ef2f9126909b6bff0cebb760d26",
+  "execute_script_sha256": "bf737c635b4b208b573a9e2a2d21cad690139206a61de36a4b294b006f80d5be",
+  "freeze_date": "2026-09-30",
+  "n_accepted": 40,
+  "n_by_family": {
+    "leverage": 20,
+    "min_cash": 20
+  },
+  "nominal_boundary_distance_summary": {
+    "leverage": {
+      "max": 8.118155824965243,
+      "mean": 4.832042875049746,
+      "min": 2.5020506056109824
+    },
+    "min_cash": {
+      "max": 9.964271442628535,
+      "mean": 6.555483232015703,
+      "min": 2.2614710322395872
+    }
+  },
+  "note": "No line-cut/cash-trap/true-regime outcome from this follow-up had been computed when this manifest was created.",
+  "prepare_script_sha256": "10666e652750b7ed41434cc6acd0f71fd2e3b5108f60c0917001cbfae2e41787",
+  "protocol_sha256": "3af4df1005b8a5a054537641d1d3c7593c4d2bd7442ad2f30e953ffa79bff5b7",
+  "shock_grid": [
+    5,
+    10,
+    15,
+    20
+  ],
+  "source_anchor_sha256": "dad462fa21d10091a1f394f1206084600ec95b09146ef352fba7eb27ddeff7d8",
+  "status": "FROZEN_BEFORE_ANY_FOLLOWUP_INTERVENTION_OUTCOME"
+}

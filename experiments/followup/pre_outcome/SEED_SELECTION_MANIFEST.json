@@ -1,0 +1,7 @@
+{
+  "accepted_worlds_sha256": "42571c199bb319074921d7416a37c81c8c65c3e3d57ce3b2ef1ff3eae54b00b8",
+  "candidate_audit_sha256": "952e97e5c653e404c4d10bbb0f17e6ce77e17ef2f9126909b6bff0cebb760d26",
+  "n_accepted": 40,
+  "n_candidates_scanned": 955,
+  "source_sha256": "dad462fa21d10091a1f394f1206084600ec95b09146ef352fba7eb27ddeff7d8"
+}
