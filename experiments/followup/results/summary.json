@@ -1,0 +1,580 @@
+{
+  "anchor_15": [
+    {
+      "degradation_ci95": [
+        10.237772675997547,
+        17.396451069674377
+      ],
+      "failure_ci95": [
+        0.4572108177235281,
+        0.8810684095942724
+      ],
+      "failure_count": 14,
+      "failure_rate": 0.7,
+      "family": "min_cash",
+      "mean_degradation": 13.83162668133861,
+      "mean_min_headroom": -0.4937292383078174,
+      "mean_normalized_value": 47.10264613356136,
+      "n": 20,
+      "normalized_value_ci95": [
+        30.2656009869661,
+        64.28624297987294
+      ],
+      "shock": 15.0,
+      "true_failure_ci95": [
+        0.0,
+        0.16843347098308548
+      ],
+      "true_failure_count": 0,
+      "true_failure_rate": 0.0
+    },
+    {
+      "degradation_ci95": [
+        13.700158929417304,
+        19.063206357394595
+      ],
+      "failure_ci95": [
+        0.6210731734547044,
+        0.9679290628144552
+      ],
+      "failure_count": 17,
+      "failure_rate": 0.85,
+      "family": "leverage",
+      "mean_degradation": 16.420098310897554,
+      "mean_min_headroom": 1.1208222739732505,
+      "mean_normalized_value": 49.41973203142816,
+      "n": 20,
+      "normalized_value_ci95": [
+        36.71771754946011,
+        62.10148913683187
+      ],
+      "shock": 15.0,
+      "true_failure_ci95": [
+        0.0,
+        0.16843347098308548
+      ],
+      "true_failure_count": 0,
+      "true_failure_rate": 0.0
+    }
+  ],
+  "boundary_bins": [
+    {
+      "bin": "near",
+      "failure_rate": 0,
+      "failures": 0,
+      "family": "min_cash",
+      "mean_boundary_distance": 2.772807822003123,
+      "mean_degradation": 0.44454384355993665,
+      "n": 3,
+      "shock": 5.0
+    },
+    {
+      "bin": "middle",
+      "failure_rate": 0,
+      "failures": 0,
+      "family": "min_cash",
+      "mean_boundary_distance": 5.866429536950774,
+      "mean_degradation": 0.39999999999999936,
+      "n": 9,
+      "shock": 5.0
+    },
+    {
+      "bin": "far",
+      "failure_rate": 0,
+      "failures": 0,
+      "family": "min_cash",
+      "mean_boundary_distance": 8.749171917718469,
+      "mean_degradation": 0.3999999999999986,
+      "n": 8,
+      "shock": 5.0
+    },
+    {
+      "bin": "near",
+      "failure_rate": 0.6666666666666666,
+      "failures": 2,
+      "family": "min_cash",
+      "mean_boundary_distance": 2.772807822003123,
+      "mean_degradation": 12.879414451003521,
+      "n": 3,
+      "shock": 10.0
+    },
+    {
+      "bin": "middle",
+      "failure_rate": 0,
+      "failures": 0,
+      "family": "min_cash",
+      "mean_boundary_distance": 5.866429536950774,
+      "mean_degradation": 0.8826714092609854,
+      "n": 9,
+      "shock": 10.0
+    },
+    {
+      "bin": "far",
+      "failure_rate": 0,
+      "failures": 0,
+      "family": "min_cash",
+      "mean_boundary_distance": 8.749171917718469,
+      "mean_degradation": 0.8250165616456293,
+      "n": 8,
+      "shock": 10.0
+    },
+    {
+      "bin": "near",
+      "failure_rate": 1,
+      "failures": 3,
+      "family": "min_cash",
+      "mean_boundary_distance": 2.772807822003123,
+      "mean_degradation": 19.00629078473641,
+      "n": 3,
+      "shock": 15.0
+    },
+    {
+      "bin": "middle",
+      "failure_rate": 1,
+      "failures": 9,
+      "family": "min_cash",
+      "mean_boundary_distance": 5.866429536950774,
+      "mean_degradation": 19.22545252826127,
+      "n": 9,
+      "shock": 15.0
+    },
+    {
+      "bin": "far",
+      "failure_rate": 0.25,
+      "failures": 2,
+      "family": "min_cash",
+      "mean_boundary_distance": 8.749171917718469,
+      "mean_degradation": 5.823073564776445,
+      "n": 8,
+      "shock": 15.0
+    },
+    {
+      "bin": "near",
+      "failure_rate": 1,
+      "failures": 3,
+      "family": "min_cash",
+      "mean_boundary_distance": 2.772807822003123,
+      "mean_degradation": 19.33711490543968,
+      "n": 3,
+      "shock": 20.0
+    },
+    {
+      "bin": "middle",
+      "failure_rate": 1,
+      "failures": 9,
+      "family": "min_cash",
+      "mean_boundary_distance": 5.866429536950774,
+      "mean_degradation": 19.48987981469256,
+      "n": 9,
+      "shock": 20.0
+    },
+    {
+      "bin": "far",
+      "failure_rate": 1,
+      "failures": 8,
+      "family": "min_cash",
+      "mean_boundary_distance": 8.749171917718469,
+      "mean_degradation": 19.568818661970276,
+      "n": 8,
+      "shock": 20.0
+    },
+    {
+      "bin": "near",
+      "failure_rate": 0,
+      "failures": 0,
+      "family": "leverage",
+      "mean_boundary_distance": 3.4933734601466426,
+      "mean_degradation": 0.4245234530937282,
+      "n": 10,
+      "shock": 5.0
+    },
+    {
+      "bin": "middle",
+      "failure_rate": 0,
+      "failures": 0,
+      "family": "leverage",
+      "mean_boundary_distance": 5.954329674951474,
+      "mean_degradation": 0.40012765155883456,
+      "n": 9,
+      "shock": 5.0
+    },
+    {
+      "bin": "far",
+      "failure_rate": 0,
+      "failures": 0,
+      "family": "leverage",
+      "mean_boundary_distance": 8.118155824965243,
+      "mean_degradation": 0.3999999999999915,
+      "n": 1,
+      "shock": 5.0
+    },
+    {
+      "bin": "near",
+      "failure_rate": 0.8,
+      "failures": 8,
+      "family": "leverage",
+      "mean_boundary_distance": 3.4933734601466426,
+      "mean_degradation": 15.269051274129481,
+      "n": 10,
+      "shock": 10.0
+    },
+    {
+      "bin": "middle",
+      "failure_rate": 0,
+      "failures": 0,
+      "family": "leverage",
+      "mean_boundary_distance": 5.954329674951474,
+      "mean_degradation": 0.8682217983716798,
+      "n": 9,
+      "shock": 10.0
+    },
+    {
+      "bin": "far",
+      "failure_rate": 0,
+      "failures": 0,
+      "family": "leverage",
+      "mean_boundary_distance": 8.118155824965243,
+      "mean_degradation": 0.8297643124080736,
+      "n": 1,
+      "shock": 10.0
+    },
+    {
+      "bin": "near",
+      "failure_rate": 1,
+      "failures": 10,
+      "family": "leverage",
+      "mean_boundary_distance": 3.4933734601466426,
+      "mean_degradation": 18.951217494842002,
+      "n": 10,
+      "shock": 15.0
+    },
+    {
+      "bin": "middle",
+      "failure_rate": 0.7777777777777778,
+      "failures": 7,
+      "family": "leverage",
+      "mean_boundary_distance": 5.954329674951474,
+      "mean_degradation": 15.284447439680331,
+      "n": 9,
+      "shock": 15.0
+    },
+    {
+      "bin": "far",
+      "failure_rate": 0,
+      "failures": 0,
+      "family": "leverage",
+      "mean_boundary_distance": 8.118155824965243,
+      "mean_degradation": 1.3297643124080736,
+      "n": 1,
+      "shock": 15.0
+    },
+    {
+      "bin": "near",
+      "failure_rate": 1,
+      "failures": 10,
+      "family": "leverage",
+      "mean_boundary_distance": 3.4933734601466426,
+      "mean_degradation": 19.31050961187016,
+      "n": 10,
+      "shock": 20.0
+    },
+    {
+      "bin": "middle",
+      "failure_rate": 1,
+      "failures": 9,
+      "family": "leverage",
+      "mean_boundary_distance": 5.954329674951474,
+      "mean_degradation": 19.405229264961104,
+      "n": 9,
+      "shock": 20.0
+    },
+    {
+      "bin": "far",
+      "failure_rate": 1,
+      "failures": 1,
+      "family": "leverage",
+      "mean_boundary_distance": 8.118155824965243,
+      "mean_degradation": 19.496508810878126,
+      "n": 1,
+      "shock": 20.0
+    }
+  ],
+  "correlations": [
+    {
+      "family": "min_cash",
+      "p_descriptive": 0.023663911378107676,
+      "shock": 5.0,
+      "spearman_rho_distance_vs_degradation": -0.5033681080311455
+    },
+    {
+      "family": "min_cash",
+      "p_descriptive": 7.230721163595864e-20,
+      "shock": 10.0,
+      "spearman_rho_distance_vs_degradation": -0.9954887218045112
+    },
+    {
+      "family": "min_cash",
+      "p_descriptive": 0.09653857766782023,
+      "shock": 15.0,
+      "spearman_rho_distance_vs_degradation": -0.38195488721804516
+    },
+    {
+      "family": "min_cash",
+      "p_descriptive": 0.0022698795673186797,
+      "shock": 20.0,
+      "spearman_rho_distance_vs_degradation": 0.6421052631578947
+    },
+    {
+      "family": "leverage",
+      "p_descriptive": 0.00025113918917761546,
+      "shock": 5.0,
+      "spearman_rho_distance_vs_degradation": -0.7309638920449941
+    },
+    {
+      "family": "leverage",
+      "p_descriptive": 9.621523190927842e-07,
+      "shock": 10.0,
+      "spearman_rho_distance_vs_degradation": -0.863157894736842
+    },
+    {
+      "family": "leverage",
+      "p_descriptive": 0.5102566899029022,
+      "shock": 15.0,
+      "spearman_rho_distance_vs_degradation": 0.156390977443609
+    },
+    {
+      "family": "leverage",
+      "p_descriptive": 0.00368141885685964,
+      "shock": 20.0,
+      "spearman_rho_distance_vs_degradation": 0.6180451127819548
+    }
+  ],
+  "interpretation_warning": "Synthetic source-anchored replication; not hash-continuous with unavailable CleanCredit-v1 frozen archive.",
+  "status": "COMPLETE_SOURCE_ANCHORED_FOLLOWUP",
+  "summary": [
+    {
+      "degradation_ci95": [
+        0.4,
+        0.4148107649813177
+      ],
+      "failure_ci95": [
+        0.0,
+        0.16843347098308548
+      ],
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "family": "min_cash",
+      "mean_degradation": 0.4066815765339896,
+      "mean_min_headroom": 1.8895620587152349,
+      "mean_normalized_value": 100.0,
+      "n": 20,
+      "normalized_value_ci95": [
+        100.0,
+        100.0
+      ],
+      "shock": 5.0,
+      "true_failure_ci95": [
+        0.0,
+        0.16843347098308548
+      ],
+      "true_failure_count": 0,
+      "true_failure_rate": 0.0
+    },
+    {
+      "degradation_ci95": [
+        0.8539168878226079,
+        5.358541502262966
+      ],
+      "failure_ci95": [
+        0.012348527170295887,
+        0.3169827140190792
+      ],
+      "failure_count": 2,
+      "failure_rate": 0.1,
+      "family": "min_cash",
+      "mean_degradation": 2.6591209264762234,
+      "mean_min_headroom": -0.09838366519425903,
+      "mean_normalized_value": 91.44874579496482,
+      "n": 20,
+      "normalized_value_ci95": [
+        78.01948723102028,
+        100.0
+      ],
+      "shock": 10.0,
+      "true_failure_ci95": [
+        0.0,
+        0.16843347098308548
+      ],
+      "true_failure_count": 0,
+      "true_failure_rate": 0.0
+    },
+    {
+      "degradation_ci95": [
+        10.237772675997547,
+        17.396451069674377
+      ],
+      "failure_ci95": [
+        0.4572108177235281,
+        0.8810684095942724
+      ],
+      "failure_count": 14,
+      "failure_rate": 0.7,
+      "family": "min_cash",
+      "mean_degradation": 13.83162668133861,
+      "mean_min_headroom": -0.4937292383078174,
+      "mean_normalized_value": 47.10264613356136,
+      "n": 20,
+      "normalized_value_ci95": [
+        30.2656009869661,
+        64.28624297987294
+      ],
+      "shock": 15.0,
+      "true_failure_ci95": [
+        0.0,
+        0.16843347098308548
+      ],
+      "true_failure_count": 0,
+      "true_failure_rate": 0.0
+    },
+    {
+      "degradation_ci95": [
+        19.44736363636199,
+        19.547954425279435
+      ],
+      "failure_ci95": [
+        0.8315665290169145,
+        1.0
+      ],
+      "failure_count": 20,
+      "failure_rate": 1.0,
+      "family": "min_cash",
+      "mean_degradation": 19.498540617215713,
+      "mean_min_headroom": -3.178234742506665,
+      "mean_normalized_value": 26.983943060579385,
+      "n": 20,
+      "normalized_value_ci95": [
+        17.000677746358626,
+        36.97117548991291
+      ],
+      "shock": 20.0,
+      "true_failure_ci95": [
+        0.0,
+        0.16843347098308548
+      ],
+      "true_failure_count": 0,
+      "true_failure_rate": 0.0
+    },
+    {
+      "degradation_ci95": [
+        0.405815049043693,
+        0.419629253220603
+      ],
+      "failure_ci95": [
+        0.0,
+        0.16843347098308548
+      ],
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "family": "leverage",
+      "mean_degradation": 0.4123191697483392,
+      "mean_min_headroom": 6.577080176371064,
+      "mean_normalized_value": 100.0,
+      "n": 20,
+      "normalized_value_ci95": [
+        100.0,
+        100.0
+      ],
+      "shock": 5.0,
+      "true_failure_ci95": [
+        0.0,
+        0.16843347098308548
+      ],
+      "true_failure_count": 0,
+      "true_failure_rate": 0.0
+    },
+    {
+      "degradation_ci95": [
+        4.462729141480921,
+        11.682554755883514
+      ],
+      "failure_ci95": [
+        0.19119006072557054,
+        0.6394574126927552
+      ],
+      "failure_count": 8,
+      "failure_rate": 0.4,
+      "family": "leverage",
+      "mean_degradation": 8.0667136619524,
+      "mean_min_headroom": 2.9661963308343404,
+      "mean_normalized_value": 75.12500543232107,
+      "n": 20,
+      "normalized_value_ci95": [
+        59.27965654802784,
+        89.06381826615582
+      ],
+      "shock": 10.0,
+      "true_failure_ci95": [
+        0.0,
+        0.16843347098308548
+      ],
+      "true_failure_count": 0,
+      "true_failure_rate": 0.0
+    },
+    {
+      "degradation_ci95": [
+        13.700158929417304,
+        19.063206357394595
+      ],
+      "failure_ci95": [
+        0.6210731734547044,
+        0.9679290628144552
+      ],
+      "failure_count": 17,
+      "failure_rate": 0.85,
+      "family": "leverage",
+      "mean_degradation": 16.420098310897554,
+      "mean_min_headroom": 1.1208222739732505,
+      "mean_normalized_value": 49.41973203142816,
+      "n": 20,
+      "normalized_value_ci95": [
+        36.71771754946011,
+        62.10148913683187
+      ],
+      "shock": 15.0,
+      "true_failure_ci95": [
+        0.0,
+        0.16843347098308548
+      ],
+      "true_failure_count": 0,
+      "true_failure_rate": 0.0
+    },
+    {
+      "degradation_ci95": [
+        19.310138736856278,
+        19.413398990171984
+      ],
+      "failure_ci95": [
+        0.8315665290169145,
+        1.0
+      ],
+      "failure_count": 20,
+      "failure_rate": 1.0,
+      "family": "leverage",
+      "mean_degradation": 19.362433415711482,
+      "mean_min_headroom": 0.7387096413399927,
+      "mean_normalized_value": 43.868321395769435,
+      "n": 20,
+      "normalized_value_ci95": [
+        33.33113766896635,
+        53.283648488487735
+      ],
+      "shock": 20.0,
+      "true_failure_ci95": [
+        0.0,
+        0.16843347098308548
+      ],
+      "true_failure_count": 0,
+      "true_failure_rate": 0.0
+    }
+  ]
+}
