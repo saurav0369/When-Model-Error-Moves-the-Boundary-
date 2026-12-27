@@ -1,0 +1,13 @@
+{
+  "pre_run_zip_sha256": "9348259675ec510ab8958f3d650bc151520111758b3dc6835c88ff48995a0fa8",
+  "outputs": {
+    "holdout_summary.json": {
+      "bytes": 1406,
+      "sha256": "39433339ad26744e614edde23edf59fe17c77e862c01d6a444539be53bd9879b"
+    },
+    "holdout_world_results.csv": {
+      "bytes": 8357,
+      "sha256": "a8f67079f30adc28c318fec35d378a092a487f339dd98cfb665ebf7792ab1655"
+    }
+  }
+}
