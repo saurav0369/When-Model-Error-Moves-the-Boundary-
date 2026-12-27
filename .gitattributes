@@ -1,0 +1,3 @@
+# Hashes are checked byte for byte, so git must not change line endings here.
+experiments/** -text
+archives/** -text
