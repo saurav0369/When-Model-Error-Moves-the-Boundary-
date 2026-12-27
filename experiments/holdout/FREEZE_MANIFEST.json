@@ -1,0 +1,21 @@
+{
+  "freeze_status": "FROZEN_BEFORE_HOLDOUT_EXECUTION",
+  "files": {
+    "PREREGISTRATION.md": {
+      "bytes": 5052,
+      "sha256": "531c55470ea83c0a3a55b634abfab626ec997ee871cfccb8921ad59b1ef3be88"
+    },
+    "README.md": {
+      "bytes": 700,
+      "sha256": "e7fee4519a08f6520a79ba7edb174e8e1759c5a011c7673bbce939c841534331"
+    },
+    "cleancredit_env.py": {
+      "bytes": 8355,
+      "sha256": "dad462fa21d10091a1f394f1206084600ec95b09146ef352fba7eb27ddeff7d8"
+    },
+    "holdout_runner.py": {
+      "bytes": 7309,
+      "sha256": "0b9557663a38a530432b739a40941935891c3c568758136725250af8a2d7086f"
+    }
+  }
+}
