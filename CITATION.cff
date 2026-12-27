@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "When Model Error Moves the Boundary: A Prospective Stress Test for Private-Credit Decision Agents"
+abstract: >-
+  A planner can solve its model exactly and still break a loan when the model
+  leaves out a cash drain. This repository contains the frozen simulator, the
+  20-world holdout, a later 40-world follow-up, and a script that checks every
+  number in the paper.
+authors:
+  - family-names: Sharma
+    given-names: Saurav
+    email: sauravsharma0369@gmail.com
+    orcid: "https://orcid.org/0009-0009-7002-9865"
+repository-code: "https://github.com/saurav0369/when-model-error-moves-the-boundary"
+license: MIT
+keywords:
+  - private credit
+  - model risk
+  - sequential decision-making
+  - financial constraints
+  - robustness
