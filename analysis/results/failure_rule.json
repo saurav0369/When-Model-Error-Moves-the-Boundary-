@@ -1,0 +1,30 @@
+{
+  "study_worlds": {
+    "checked": 180,
+    "rule_agrees": 180
+  },
+  "fresh_worlds": {
+    "min_cash": {
+      "worlds": 1000,
+      "checked": 8000,
+      "rule_agrees": 8000,
+      "plan_invests_the_maximum": 1.0,
+      "slack_min_median_max": [
+        6.073705365983736,
+        12.280938908454509,
+        18.564377211844374
+      ]
+    },
+    "leverage": {
+      "worlds": 1000,
+      "checked": 8000,
+      "rule_agrees": 8000,
+      "plan_invests_the_maximum": 0.985,
+      "slack_min_median_max": [
+        4.0969643902509345,
+        11.575708980898217,
+        18.1055645119833
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+family,drain,worlds,failures,failure_rate
+min_cash,2.5,1000,0,0.0
+min_cash,5.0,1000,0,0.0
+min_cash,7.5,1000,29,0.029
+min_cash,10.0,1000,200,0.2
+min_cash,12.5,1000,528,0.528
+min_cash,15.0,1000,812,0.812
+min_cash,17.5,1000,978,0.978
+min_cash,20.0,1000,1000,1.0
+leverage,2.5,1000,0,0.0
+leverage,5.0,1000,24,0.024
+leverage,7.5,1000,124,0.124
+leverage,10.0,1000,334,0.334
+leverage,12.5,1000,625,0.625
+leverage,15.0,1000,893,0.893
+leverage,17.5,1000,987,0.987
+leverage,20.0,1000,1000,1.0
