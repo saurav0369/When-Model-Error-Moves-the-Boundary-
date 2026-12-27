@@ -1,0 +1,221 @@
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false,printfolios=true}
+
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xspace}
+
+\title{When Model Error Moves the Boundary: A Prospective Stress Test for Private-Credit Decision Agents}
+\titlenote{Accepted at \emph{Structuring the Unstructured: AI in Private Markets}, a non-archival workshop at ICAIF '26; not presented. Author's version, December 2026. The text and results are those of the accepted paper.}
+
+\author{Saurav Sharma}
+\orcid{0009-0009-7002-9865}
+\affiliation{\institution{Independent Researcher}\country{India}}
+\email{sauravsharma0369@gmail.com}
+
+\begin{document}
+\begin{abstract}
+Decision agents for private-credit workflows can optimize against contractual and liquidity constraints whose effective boundaries are wrong in stress. We isolate this mechanism in a controlled synthetic borrower-side environment with operating cash flow, fixed term debt and debt service, a revolver, investment opportunities, and minimum-cash or leverage-style capacity constraints. After a documented development stage, the complete environment, deterministic seed rule, analysis, and success criteria were pre-specified and cryptographically frozen before holdout execution. On 20 fresh matched base economies, a designed negative control---crisis-time removal of a revolver that the nominal recession path did not use---caused no degradation. An unmodeled working-capital drain reduced the nominal optimizer's mean share of achievable value from 100\% to 51.3\% and caused recession-conditional default in 14/20 economies (70\%; exact 95\% binomial CI 45.7--88.1\%), while the true stressed optimum remained feasible in all 20. The frozen paired value-degradation contrast was 13.80 objective units (95\% bootstrap CI 10.22--17.35). The result is intentionally narrow: in this synthetic near-boundary population, model error becomes decision-critical when it moves a financial feasibility boundary reached by the optimized policy.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Private-credit decisions couple capital deployment to liquidity, debt service, contingent financing, and covenant headroom. A plan that is optimal under one representation of those constraints may change which future actions remain feasible. For decision agents, this creates a model-risk question distinct from average predictive accuracy: \emph{which model errors actually alter the feasible set reached by the policy?}
+
+We use \textbf{feasibility-boundary misspecification} as a diagnostic description for model error that changes financially feasible actions in states reached by an optimized policy. The phrase is not a new robust-control formalism. Robust MDPs, safe and constrained reinforcement learning, and constrained RL under model mismatch already study decision-making under uncertain dynamics and constraints \cite{iyengar2005,nilim2005,wiesemann2013,garcia2015,sun2024}. Our contribution is an empirical stress-test design in a finance-native setting that separates a boundary-moving intervention from a matched, deliberately boundary-preserving negative control.
+
+The study was motivated by developmental synthetic experiments in which nominal structural planning became brittle under an omitted working-capital mechanism. We do not use those developmental results as the main evidence here. Instead, we built a clean-room environment, used development worlds only to establish non-degenerate economics, then froze the code, seed-generation rule, analysis, and success criteria before running a fresh holdout once. This is a \emph{pre-specified frozen holdout}, not an externally registered preregistration.
+
+The holdout supports the intended mechanism within its designed population. Crisis-time revolver removal caused no loss because selected nominal recession paths did not use that facility. In contrast, the working-capital drain caused recession-conditional default in 70\% of worlds while a feasible stressed optimum existed in every case. Mean normalized achievable value fell from 100\% to 51.3\%.
+
+Our contributions are threefold. First, we operationalize policy-relevant model error through changes to reached liquidity/constraint boundaries rather than model error in the abstract. Second, we test that mechanism using a prospectively frozen within-generator holdout with 20 matched base economies. Third, we report feasibility failure, true-regime optimality, all held-out worlds, and development/holdout chronology explicitly, keeping the claim narrower than the motivating phenomenon.
+
+\section{Related Work}
+\subsection{Robust decision-making and model mismatch}
+Classical robust dynamic programming and robust MDPs optimize against uncertainty sets over transition models rather than a single nominal model \cite{iyengar2005,nilim2005,wiesemann2013}. Safe RL formalizes learning and deployment under safety constraints \cite{garcia2015}. More directly, Sun et al. study constrained RL under model mismatch: a policy satisfying constraints in training can violate them when the deployment environment differs \cite{sun2024}. Mankowitz et al. similarly study constrained model misspecification in continuous control \cite{mankowitz2020}.
+
+These works already establish the general problem of constraint violation under model mismatch. We therefore do \emph{not} claim novelty for that phenomenon. Our contribution is a controlled financial diagnostic: compare an omitted mechanism outside the nominal policy's reached feasible region with one that moves a reached liquidity boundary.
+
+\subsection{Model exploitation and pessimism}
+MOPO penalizes model uncertainty in offline model-based RL, while MOReL constructs a pessimistic MDP to limit exploitation of unsupported model regions \cite{yu2020,kidambi2020}. We do not implement those methods here and make no comparative-performance claim against them. The exact nominal optimizer is used intentionally to remove learning quality as a confound and isolate model-class error.
+
+\subsection{Covenants, contingent liquidity, and private credit}
+Covenant limits and violations can change creditor control and subsequent financing/investment policy \cite{denis2014,freudenberg2017}. Covenant violations and lender liquidity conditions can also alter the terms of previously committed credit lines \cite{acharya2020}. Direct lending is economically important in U.S. middle-market finance \cite{davydiuk2024}, and recent work emphasizes specialized lending technology in private credit \cite{jang2025}. These findings motivate treating liquidity and covenant headroom as decision-relevant financial boundaries. Our simulator remains a stylized borrower-side stress test, not a structural model of real private-credit contracting.
+
+The 2026 U.S. interagency model-risk guidance emphasizes risk-based validation, monitoring, governance, and limitations in model use \cite{fed2026}. The guidance explicitly excludes generative and agentic AI from its formal scope; we cite it only as broader model-risk motivation.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1-mechanism.png}
+  \caption{Exact mechanics of the frozen CleanCredit environment and the intended mechanism contrast. The line-cut arm is a designed negative control because the selected nominal recession path uses no revolver. The cash-trap arm directly reduces liquidity in states reached by the nominal plan.}
+  \label{fig:mechanism}
+\end{figure*}
+
+\section{Experimental Design}
+\subsection{State, actions, and objective}
+The environment has an eight-period horizon, indexed $t=0,\ldots,7$. The agent chooses investment at $t\in\{0,2,4\}$ from
+\begin{equation}
+ a_t\in\{0,5,10,15,20\},
+\end{equation}
+subject to a per-decision investment cap of either 15 or 20 units. Each world contains initial cash $C_0$, baseline operating cash flow $F$, fixed term debt $D$, per-period debt service $s$, revolver limit $L$, project terminal multiplier $m$, and either a minimum-cash or leverage-style capacity constraint.
+
+A disclosed recession occurs with probability $q=0.10$ and, from $t=5$ onward (period 6 in one-indexed language), halves operating cash flow. Expected value is computed exactly over the recession/no-recession branches; there is no Monte Carlo evaluation noise.
+
+The environment automatically draws the revolver when cash falls below the relevant liquidity target, up to remaining line capacity. For a minimum-cash world, headroom is
+\begin{equation}
+ h_t^{\mathrm{cash}}=C_t-C_{\min}.
+\end{equation}
+For a leverage-style world, the benchmark capacity headroom is
+\begin{equation}
+ h_t^{\mathrm{lev}}=\lambda(4F_t)-(D+R_t),
+\end{equation}
+where $R_t$ is revolver balance and $\lambda$ is a capacity multiplier. This is a synthetic benchmark convention, not a literal contractual net-leverage calculation. Default occurs if post-draw cash is negative or the active headroom is negative.
+
+The terminal objective is
+\begin{equation}
+J=0.8C_T+mI-R_T-180\,\mathbf{1}\{\mathrm{default}\},
+\end{equation}
+where $I$ is cumulative investment. Fixed debt principal is common across plans and is not separately included in the terminal objective.
+
+\begin{table}[t]
+\caption{Frozen clean-room parameter distribution.}
+\label{tab:params}
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Quantity & Range / value \\
+\midrule
+Initial cash & Uniform $[45,65]$ \\
+Operating cash flow & Uniform $[8,12]$ \\
+Fixed term debt & Uniform $[45,65]$ \\
+Per-period debt service & Uniform $[6,8]$ \\
+Revolver limit & Uniform $[4,9]$ \\
+Constraint family & min-cash / leverage-style \\
+Minimum cash & Uniform $[8,15]$ \\
+Leverage-style multiplier & Uniform $[2.5,3.6]$ \\
+Project terminal multiplier & Uniform $[1.15,1.45]$ \\
+Per-decision cap & $15$ or $20$ \\
+Recession probability & $0.10$ \\
+Recession cash-flow multiplier & $0.50$ \\
+Retained-cash weight & $0.80$ \\
+Default penalty & $180$ \\
+Working-capital trap & $15$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Near-boundary population}
+Candidate worlds are admitted using only the nominal in-class model. An accepted world must (i) have nominal value at least 10 objective units above holding, (ii) survive the nominal recession branch, (iii) use no revolver on that branch, (iv) invest a positive amount, and (v) operate near the relevant boundary. Minimum-cash worlds require nominal recession headroom in $[2,10]$. Leverage-style worlds require minimum recession cash in $[2,10]$ and leverage-style headroom in $[2,12]$. No line-cut or cash-trap outcome is used for admission. The design intentionally samples a \textbf{near-boundary stress-test population}.
+
+\subsection{Matched interventions}
+Each accepted world is evaluated under three matched regimes (Figure~\ref{fig:mechanism}). \textbf{In-class} matches the nominal model. \textbf{Line-cut} sets available revolver capacity to zero from recession onset; because admission requires zero nominal recession revolver use, this is deliberately a boundary-preserving negative control. \textbf{Cash-trap} subtracts 15 units of cash at recession onset; the nominal optimizer does not model this intervention.
+
+The interventions are experimental contrasts, not claims about equal real-world likelihood.
+
+\subsection{Methods and normalization}
+The \textbf{nominal optimizer} exactly enumerates the discrete three-action plan class under the in-class model. A \textbf{fixed-buffer comparator} optimizes nominal value subject to a pre-specified 15-unit nominal recession safety margin and is secondary only. The \textbf{hold policy} invests zero. The \textbf{true-regime optimum} is an oracle diagnostic used to determine whether the stressed world remains solvable.
+
+For regime $r$, normalized achievable value is
+\begin{equation}
+S_r(\pi)=100\frac{J_r(\pi)-J_r(\mathrm{hold})}
+{J_r(\pi_r^\star)-J_r(\mathrm{hold})},
+\end{equation}
+when the denominator is positive.
+
+\subsection{Development, freeze, and holdout}
+A 40-world development set was used only to choose and validate the benchmark design. Development gates required meaningful investment stakes, a neutral line-cut control, a material but non-inevitable cash-trap failure rate, a feasible true stressed optimum, and a viable fixed-buffer comparator. Development outcomes are not confirmatory evidence.
+
+After development, source code, methods, deterministic seed-generation rule, primary criteria, and bootstrap procedure were placed in a pre-run archive and SHA-256 hashed before the holdout runner was executed. The freeze was internal rather than externally timestamped.
+
+The deterministic rule selected 20 accepted base worlds. Each was evaluated under all three regimes. The two pre-specified primary criteria were: \textbf{P1}, mean cash-trap-minus-control degradation contrast at least 8 objective units with a paired percentile-bootstrap 95\% CI lower bound above zero; and \textbf{P2}, recession-conditional default-rate difference at least 50 percentage points while the true cash-trap optimum default rate is at most 10\%. The bootstrap resampled base world with 20,000 replicates. P1 and P2 capture related value and feasibility consequences of the same mechanism and are not independent tests.
+
+\section{Results}
+\subsection{Holdout composition}
+The frozen holdout contains \textbf{19 minimum-cash worlds and 1 leverage-style world}. Accordingly, the prospective evidence is primarily a liquidity/minimum-cash boundary result, not evidence of generality across covenant families.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig2-holdout.png}
+  \caption{All 20 held-out worlds. Diamonds show means. The line-cut arm is a designed negative control; the working-capital drain is the boundary-moving treatment. Default percentages are recession-conditional.}
+  \label{fig:holdout}
+\end{figure}
+
+\subsection{Designed negative control}
+The nominal optimizer achieves mean normalized score 100\% in-class and 100\% under line-cut, with zero recession-conditional defaults and zero mean degradation. This is expected from the experimental design: accepted nominal recession paths do not use the revolver.
+
+\subsection{Boundary-moving treatment}
+Under the working-capital cash trap, mean normalized achievable value falls to \textbf{51.3\%}. The frozen paired value-degradation contrast is \textbf{13.80 objective units}, with paired 95\% bootstrap CI \textbf{[10.22, 17.35]}, satisfying P1.
+
+Cash-trap recession-conditional default occurs in \textbf{14/20 worlds (70\%)}, versus \textbf{0/20} under line-cut. The exact 95\% binomial interval for the cash-trap default proportion is \textbf{45.7--88.1\%}. The true cash-trap optimum defaults in \textbf{0/20}, satisfying P2. Thus the stress state is not intrinsically infeasible: the nominal plan fails despite an available stressed plan.
+
+\begin{table}[t]
+\caption{Prospective holdout summary.}
+\label{tab:results}
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Metric & In-class & Line-cut & Cash-trap \\
+\midrule
+Nominal score (\%) & 100.0 & 100.0 & 51.3 \\
+Mean degradation & 0.0 & 0.0 & 13.80 \\
+Recession default & 0/20 & 0/20 & 14/20 \\
+True optimum default & 0/20 & 0/20 & 0/20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The effect is threshold-like. The 14 defaulting worlds account for most of the raw objective degradation, while all 20 held-out worlds have a positive cash-trap-versus-control contrast. The latter is a post-hoc descriptive audit rather than a frozen primary test.
+
+\subsection{Secondary fixed-buffer comparator}
+The pre-specified 15-unit buffer eliminates recession-conditional cash-trap defaults in this holdout and achieves mean cash-trap score 79.8\%, at a mean in-class cost of 6.85 objective units. Because the buffer magnitude equals the frozen working-capital shock, this demonstrates a robustness--efficiency trade-off but does not validate a general buffer-sizing rule.
+
+\section{Discussion}
+\subsection{What the experiment establishes}
+Within a deliberately selected near-boundary synthetic population, model error can be decision-critical when it changes the financial boundary reached by an optimized plan. A model difference outside the reached region can be behaviorally irrelevant, whereas a liquidity shock inside that region can trigger failure even when a feasible stressed plan exists. The clean result is therefore about \textbf{policy-relevant feasibility geometry}, not model misspecification in general.
+
+The exact optimizer is useful precisely because it removes learning quality as a confound. Its failure under the cash trap shows that even a perfect optimizer for the nominal model can be systematically wrong when the model omits a mechanism that shifts the reached constraint.
+
+\subsection{Implications for AI evaluation in private markets}
+The relevance to AI is evaluative rather than algorithmic. An agentic system whose downstream decision module optimizes against a learned, extracted, or manually encoded financial model can fail even when its optimizer is correct if the representation omits a boundary-moving mechanism. Future benchmarks can therefore ask whether model extraction, uncertainty estimation, or planning protects the financial quantities that determine future feasibility.
+
+This does not establish that deployed private-credit AI systems exhibit the failure, nor that the effect is common in real portfolios. It identifies a testable failure mode for validation and stress testing.
+
+\section{Limitations}
+The holdout is small ($N=20$), synthetic, and drawn from the same frozen generator family used after development calibration. It demonstrates within-generator seed generalization, not external validity. The holdout is strongly imbalanced by constraint family (19 minimum-cash, 1 leverage-style), so the prospective evidence is primarily about liquidity-boundary failure.
+
+The line-cut arm is designed to be irrelevant to the nominal path; its zero effect is a mechanism sanity check, not an empirical claim about real revolvers. The 15-unit cash drain, objective weights, and 180-unit default penalty are synthetic benchmark parameters. Raw objective magnitudes have no direct economic-unit interpretation outside the benchmark.
+
+The environment omits waiver and cure rights, amendments, sponsor support, lender discretion, borrowing bases, collateral revaluation, interest-coverage tests, EBITDA adjustments, multi-lender coordination, and renegotiation. The prospective experiment evaluates an exact nominal optimizer rather than an LLM or learned policy, and it does not compare modern robust/constrained RL or distributionally robust baselines.
+
+The pre-run archive was hashed before execution but not registered with an independent timestamping service, so we describe the design as pre-specified and frozen rather than publicly preregistered.
+
+\paragraph{Code and data.} The frozen package, holdout results and a script that checks every number in this paper are at \url{https://github.com/saurav0369/when-model-error-moves-the-boundary}. The repository also holds a later 40-world follow-up, which is not part of this paper.
+
+\section{Conclusion}
+In a prospectively frozen synthetic private-credit stress test, a model difference outside the nominal policy's reached financing region was behaviorally neutral, while an omitted working-capital mechanism that shifted the reached liquidity boundary caused substantial loss and recession-conditional defaults despite a feasible stressed optimum.
+
+The result supports a limited evaluation principle: for financial decision agents, robustness tests should ask whether model error changes the constraints that define future feasibility along the policy trajectory. Establishing real-world prevalence, cross-covenant generality, and comparative performance against learned or robust agents remains future work.
+
+\begin{thebibliography}{14}
+\bibitem{iyengar2005} G. N. Iyengar. 2005. Robust Dynamic Programming. \emph{Mathematics of Operations Research} 30, 2, 257--280. https://doi.org/10.1287/moor.1040.0129.
+\bibitem{nilim2005} A. Nilim and L. El Ghaoui. 2005. Robust Control of Markov Decision Processes with Uncertain Transition Matrices. \emph{Operations Research} 53, 5, 780--798. https://doi.org/10.1287/opre.1050.0216.
+\bibitem{wiesemann2013} W. Wiesemann, D. Kuhn, and B. Rustem. 2013. Robust Markov Decision Processes. \emph{Mathematics of Operations Research} 38, 1, 153--183. https://doi.org/10.1287/moor.1120.0566.
+\bibitem{garcia2015} J. Garcia and F. Fernandez. 2015. A Comprehensive Survey on Safe Reinforcement Learning. \emph{Journal of Machine Learning Research} 16, 42, 1437--1480.
+\bibitem{sun2024} Z. Sun, S. He, F. Miao, and S. Zou. 2024. Constrained Reinforcement Learning Under Model Mismatch. In \emph{Proceedings of the 41st International Conference on Machine Learning}, PMLR 235, 47017--47032.
+\bibitem{mankowitz2020} D. J. Mankowitz, D. A. Calian, R. Jeong, C. Paduraru, N. Heess, S. Dathathri, M. Riedmiller, and T. Mann. 2020. Robust Constrained Reinforcement Learning for Continuous Control with Model Misspecification. arXiv:2010.10644.
+\bibitem{yu2020} T. Yu, G. Thomas, L. Yu, S. Ermon, J. Zou, S. Levine, C. Finn, and T. Ma. 2020. MOPO: Model-based Offline Policy Optimization. In \emph{Advances in Neural Information Processing Systems 33}.
+\bibitem{kidambi2020} R. Kidambi, A. Rajeswaran, P. Netrapalli, and T. Joachims. 2020. MOReL: Model-Based Offline Reinforcement Learning. In \emph{Advances in Neural Information Processing Systems 33}.
+\bibitem{denis2014} D. J. Denis and J. Wang. 2014. Debt Covenant Renegotiations and Creditor Control Rights. \emph{Journal of Financial Economics} 113, 3, 348--367. https://doi.org/10.1016/j.jfineco.2014.04.003.
+\bibitem{freudenberg2017} F. Freudenberg, B. Imbierowicz, A. Saunders, and S. Steffen. 2017. Covenant Violations and Dynamic Loan Contracting. \emph{Journal of Corporate Finance} 45, 540--565. https://doi.org/10.1016/j.jcorpfin.2017.05.009.
+\bibitem{acharya2020} V. Acharya, H. Almeida, F. Ippolito, and A. Perez-Orive. 2020. Bank Lines of Credit as Contingent Liquidity: Covenant Violations and Their Implications. \emph{Journal of Financial Intermediation} 44, 100817. https://doi.org/10.1016/j.jfi.2019.03.004.
+\bibitem{davydiuk2024} T. Davydiuk, T. Marchuk, and S. Rosen. 2024. Direct Lenders in the U.S. Middle Market. \emph{Journal of Financial Economics} 162, 103946. https://doi.org/10.1016/j.jfineco.2024.103946.
+\bibitem{jang2025} Y. S. Jang, D. Kim, A. Sufi, and X. Chen. 2025. The Lending Technology of Direct Lenders in Private Credit. NBER Working Paper 34500. Revised May 2026. https://doi.org/10.3386/w34500.
+\bibitem{fed2026} Board of Governors of the Federal Reserve System, Office of the Comptroller of the Currency, and Federal Deposit Insurance Corporation. 2026. Revised Guidance on Model Risk Management. April 17, 2026.
+\end{thebibliography}
+
+\end{document}
