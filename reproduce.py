@@ -162,8 +162,13 @@ def followup(tmp):
     shutil.copytree(FOLLOWUP, folder, ignore=shutil.ignore_patterns("results", "accepted_worlds*", "candidate_audit*",
                                                                     "SEED_SELECTION*"))
     run(folder, "prepare_seeds.py")
-    for f in ("accepted_worlds_nominal_only.json", "candidate_audit_nominal_only.csv", "SEED_SELECTION_MANIFEST.json"):
+    for f in ("accepted_worlds_nominal_only.json", "candidate_audit_nominal_only.csv"):
         check(f"{f} is identical", same_text(folder / "pre_outcome" / f, FOLLOWUP / "pre_outcome" / f))
+    # Windows writes the JSON with different line endings, which changes its hash but not its content.
+    manifest = load(folder / "pre_outcome" / "SEED_SELECTION_MANIFEST.json")
+    accepted = (folder / "pre_outcome" / "accepted_worlds_nominal_only.json").read_bytes()
+    manifest["accepted_worlds_sha256"] = sha256(accepted.replace(b"\r\n", b"\n"))
+    check("SEED_SELECTION_MANIFEST.json agrees", manifest == load(FOLLOWUP / "pre_outcome" / "SEED_SELECTION_MANIFEST.json"))
     # The runner compares hashes of the frozen selection, so give it the original line endings.
     shutil.copy(FOLLOWUP / "pre_outcome" / "accepted_worlds_nominal_only.json", folder / "pre_outcome")
     run(folder, "execute_followup.py")
