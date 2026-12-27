@@ -1,0 +1,3 @@
+# Only needed for the follow-up summary (SciPy) and the README figure (Matplotlib).
+scipy>=1.10
+matplotlib>=3.7
