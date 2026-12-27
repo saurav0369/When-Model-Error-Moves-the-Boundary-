@@ -1,0 +1,22 @@
+{
+  "DEV_CALIBRATION_LOG.md": {
+    "bytes": 1268,
+    "sha256": "1fe04dd60bf2710d598b603cc12d0dc295056d7158c65d74306087f30e4e9746"
+  },
+  "PROSPECTIVE_FREEZE_DRAFT.md": {
+    "bytes": 921,
+    "sha256": "39f60405a9dd7305ebb0adc3f7ea04f9151137228fc56c00f09c33e6f405b184"
+  },
+  "README.md": {
+    "bytes": 3017,
+    "sha256": "5df93319a51e84a8c2bb024af24024c5ff115141fd076e74b2fdac9e87ffd4e9"
+  },
+  "cleancredit_env.py": {
+    "bytes": 8355,
+    "sha256": "dad462fa21d10091a1f394f1206084600ec95b09146ef352fba7eb27ddeff7d8"
+  },
+  "stakes_gate.py": {
+    "bytes": 4364,
+    "sha256": "a03d8e7eef4be41ddcb5b34964a4e473c8f57b998f97a21e659d52649e0c87f0"
+  }
+}
